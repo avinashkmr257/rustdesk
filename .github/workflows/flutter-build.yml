@@ -230,12 +230,12 @@ jobs:
       - name: Set app name
         shell: bash
         run: |
-          sed -i 's/RwLock::new("RustDesk".to_owned())/RwLock::new("AiKioskGyan".to_owned())/' libs/hbb_common/src/config.rs
-          grep -q 'AiKioskGyan' libs/hbb_common/src/config.rs
-          sed -i 's/RustDesk/AiKioskGyan/g' flutter/android/app/src/main/res/values/strings.xml
-          sed -i 's/android:label="RustDesk/android:label="AiKioskGyan/' flutter/android/app/src/main/AndroidManifest.xml
-          sed -i 's/"RustDesk Remote Desktop"/"AiKioskGyan Remote Desktop"/; s/"ProductName", "RustDesk"/"ProductName", "AiKioskGyan"/' flutter/windows/runner/Runner.rc
-          sed -i 's/app_name = L"RustDesk"/app_name = L"AiKioskGyan"/' flutter/windows/runner/main.cpp
+          sed -i 's/RwLock::new("RustDesk".to_owned())/RwLock::new("AiRemoteDesk".to_owned())/' libs/hbb_common/src/config.rs
+          grep -q 'AiRemoteDesk' libs/hbb_common/src/config.rs
+          sed -i 's/RustDesk/Ai Remote Desk/g' flutter/android/app/src/main/res/values/strings.xml
+          sed -i 's/android:label="RustDesk/android:label="Ai Remote Desk/' flutter/android/app/src/main/AndroidManifest.xml
+          sed -i 's/"RustDesk Remote Desktop"/"AiRemoteDesk Remote Desktop"/; s/"ProductName", "RustDesk"/"ProductName", "AiRemoteDesk"/' flutter/windows/runner/Runner.rc
+          sed -i 's/app_name = L"RustDesk"/app_name = L"AiRemoteDesk"/' flutter/windows/runner/main.cpp
 
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -682,6 +682,12 @@ jobs:
           path: ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.msi
           if-no-files-found: error
 
+      - name: Rename release files
+        shell: bash
+        if: env.UPLOAD_ARTIFACT == 'true' && env.PUBLISH_UPDATE_METADATA != 'true'
+        run: |
+          for f in ./SignOutput/rustdesk-*.msi; do if [ -e "$f" ]; then d=$(dirname "$f"); n=$(basename "$f"); cp "$f" "$d/${n/rustdesk-/AiRemoteDesk-}"; fi; done
+          for f in ./SignOutput/rustdesk-*.exe; do if [ -e "$f" ]; then d=$(dirname "$f"); n=$(basename "$f"); cp "$f" "$d/${n/rustdesk-/AiRemoteDesk-}"; fi; done
       - name: Publish Release
         uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
         if: env.UPLOAD_ARTIFACT == 'true' && env.PUBLISH_UPDATE_METADATA != 'true'
@@ -689,8 +695,8 @@ jobs:
           prerelease: true
           tag_name: ${{ env.TAG_NAME }}
           files: |
-            ./SignOutput/rustdesk-*.msi
-            ./SignOutput/rustdesk-*.exe
+            ./SignOutput/AiRemoteDesk-*.msi
+            ./SignOutput/AiRemoteDesk-*.exe
 
   # The fallback for the flutter version, we use Sciter for 32bit Windows.
   build-for-windows-sciter:
@@ -731,12 +737,12 @@ jobs:
       - name: Set app name
         shell: bash
         run: |
-          sed -i 's/RwLock::new("RustDesk".to_owned())/RwLock::new("AiKioskGyan".to_owned())/' libs/hbb_common/src/config.rs
-          grep -q 'AiKioskGyan' libs/hbb_common/src/config.rs
-          sed -i 's/RustDesk/AiKioskGyan/g' flutter/android/app/src/main/res/values/strings.xml
-          sed -i 's/android:label="RustDesk/android:label="AiKioskGyan/' flutter/android/app/src/main/AndroidManifest.xml
-          sed -i 's/"RustDesk Remote Desktop"/"AiKioskGyan Remote Desktop"/; s/"ProductName", "RustDesk"/"ProductName", "AiKioskGyan"/' flutter/windows/runner/Runner.rc
-          sed -i 's/app_name = L"RustDesk"/app_name = L"AiKioskGyan"/' flutter/windows/runner/main.cpp
+          sed -i 's/RwLock::new("RustDesk".to_owned())/RwLock::new("AiRemoteDesk".to_owned())/' libs/hbb_common/src/config.rs
+          grep -q 'AiRemoteDesk' libs/hbb_common/src/config.rs
+          sed -i 's/RustDesk/Ai Remote Desk/g' flutter/android/app/src/main/res/values/strings.xml
+          sed -i 's/android:label="RustDesk/android:label="Ai Remote Desk/' flutter/android/app/src/main/AndroidManifest.xml
+          sed -i 's/"RustDesk Remote Desktop"/"AiRemoteDesk Remote Desktop"/; s/"ProductName", "RustDesk"/"ProductName", "AiRemoteDesk"/' flutter/windows/runner/Runner.rc
+          sed -i 's/app_name = L"RustDesk"/app_name = L"AiRemoteDesk"/' flutter/windows/runner/main.cpp
 
       - name: Install LLVM and Clang
         uses: rustdesk-org/install-llvm-action-32bit@6aa7d9ad3df84dff01cd4596dd0fc880a7f47fce # no release tag; commit 2026-05-26
@@ -1693,12 +1699,12 @@ jobs:
       - name: Set app name
         shell: bash
         run: |
-          sed -i 's/RwLock::new("RustDesk".to_owned())/RwLock::new("AiKioskGyan".to_owned())/' libs/hbb_common/src/config.rs
-          grep -q 'AiKioskGyan' libs/hbb_common/src/config.rs
-          sed -i 's/RustDesk/AiKioskGyan/g' flutter/android/app/src/main/res/values/strings.xml
-          sed -i 's/android:label="RustDesk/android:label="AiKioskGyan/' flutter/android/app/src/main/AndroidManifest.xml
-          sed -i 's/"RustDesk Remote Desktop"/"AiKioskGyan Remote Desktop"/; s/"ProductName", "RustDesk"/"ProductName", "AiKioskGyan"/' flutter/windows/runner/Runner.rc
-          sed -i 's/app_name = L"RustDesk"/app_name = L"AiKioskGyan"/' flutter/windows/runner/main.cpp
+          sed -i 's/RwLock::new("RustDesk".to_owned())/RwLock::new("AiRemoteDesk".to_owned())/' libs/hbb_common/src/config.rs
+          grep -q 'AiRemoteDesk' libs/hbb_common/src/config.rs
+          sed -i 's/RustDesk/Ai Remote Desk/g' flutter/android/app/src/main/res/values/strings.xml
+          sed -i 's/android:label="RustDesk/android:label="Ai Remote Desk/' flutter/android/app/src/main/AndroidManifest.xml
+          sed -i 's/"RustDesk Remote Desktop"/"AiRemoteDesk Remote Desktop"/; s/"ProductName", "RustDesk"/"ProductName", "AiRemoteDesk"/' flutter/windows/runner/Runner.rc
+          sed -i 's/app_name = L"RustDesk"/app_name = L"AiRemoteDesk"/' flutter/windows/runner/main.cpp
 
       - name: Check JNI natives are in ffi.FFI
         # Custom clients rename com.carriez.flutter_hbb; only ffi.FFI keeps its name.
@@ -1925,6 +1931,11 @@ jobs:
           files: |
             ${{steps.sign-rustdesk.outputs.signedReleaseFile}}
 
+      - name: Rename release files
+        shell: bash
+        if: env.ANDROID_SIGNING_KEY == null && env.UPLOAD_ARTIFACT == 'true'
+        run: |
+          for f in signed-apk/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.apk; do if [ -e "$f" ]; then d=$(dirname "$f"); n=$(basename "$f"); cp "$f" "$d/${n/rustdesk-/AiRemoteDesk-}"; fi; done
       - name: Publish unsigned apk package
         if: env.ANDROID_SIGNING_KEY == null && env.UPLOAD_ARTIFACT == 'true'
         uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
@@ -1932,7 +1943,7 @@ jobs:
           prerelease: true
           tag_name: ${{ env.TAG_NAME }}
           files: |
-            signed-apk/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.apk
+            signed-apk/AiRemoteDesk-${{ env.VERSION }}-${{ matrix.job.arch }}.apk
 
   build-rustdesk-android-universal:
     needs: [build-rustdesk-android]
@@ -2021,12 +2032,12 @@ jobs:
       - name: Set app name
         shell: bash
         run: |
-          sed -i 's/RwLock::new("RustDesk".to_owned())/RwLock::new("AiKioskGyan".to_owned())/' libs/hbb_common/src/config.rs
-          grep -q 'AiKioskGyan' libs/hbb_common/src/config.rs
-          sed -i 's/RustDesk/AiKioskGyan/g' flutter/android/app/src/main/res/values/strings.xml
-          sed -i 's/android:label="RustDesk/android:label="AiKioskGyan/' flutter/android/app/src/main/AndroidManifest.xml
-          sed -i 's/"RustDesk Remote Desktop"/"AiKioskGyan Remote Desktop"/; s/"ProductName", "RustDesk"/"ProductName", "AiKioskGyan"/' flutter/windows/runner/Runner.rc
-          sed -i 's/app_name = L"RustDesk"/app_name = L"AiKioskGyan"/' flutter/windows/runner/main.cpp
+          sed -i 's/RwLock::new("RustDesk".to_owned())/RwLock::new("AiRemoteDesk".to_owned())/' libs/hbb_common/src/config.rs
+          grep -q 'AiRemoteDesk' libs/hbb_common/src/config.rs
+          sed -i 's/RustDesk/Ai Remote Desk/g' flutter/android/app/src/main/res/values/strings.xml
+          sed -i 's/android:label="RustDesk/android:label="Ai Remote Desk/' flutter/android/app/src/main/AndroidManifest.xml
+          sed -i 's/"RustDesk Remote Desktop"/"AiRemoteDesk Remote Desktop"/; s/"ProductName", "RustDesk"/"ProductName", "AiRemoteDesk"/' flutter/windows/runner/Runner.rc
+          sed -i 's/app_name = L"RustDesk"/app_name = L"AiRemoteDesk"/' flutter/windows/runner/main.cpp
 
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -2141,6 +2152,11 @@ jobs:
           files: |
             ${{steps.sign-rustdesk.outputs.signedReleaseFile}}
 
+      - name: Rename release files
+        shell: bash
+        if: env.ANDROID_SIGNING_KEY == null && env.UPLOAD_ARTIFACT == 'true'
+        run: |
+          for f in signed-apk/rustdesk-${{ env.VERSION }}-universal${{ env.suffix }}.apk; do if [ -e "$f" ]; then d=$(dirname "$f"); n=$(basename "$f"); cp "$f" "$d/${n/rustdesk-/AiRemoteDesk-}"; fi; done
       - name: Publish unsigned apk package
         if: env.ANDROID_SIGNING_KEY == null && env.UPLOAD_ARTIFACT == 'true'
         uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
@@ -2148,7 +2164,7 @@ jobs:
           prerelease: true
           tag_name: ${{ env.TAG_NAME }}
           files: |
-            signed-apk/rustdesk-${{ env.VERSION }}-universal${{ env.suffix }}.apk
+            signed-apk/AiRemoteDesk-${{ env.VERSION }}-universal${{ env.suffix }}.apk
 
   build-rustdesk-linux:
     if: false
